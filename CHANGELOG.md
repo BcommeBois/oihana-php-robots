@@ -21,6 +21,7 @@ and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Tests: the `phpunit/phpunit` dev dependency moves from `^12` to `^13` (13.4.8 installed), and `phpunit.xml` to the 13.4 schema. Two settings follow, as in `oihana/php-core`: `cacheResult`, deprecated, becomes `recordTestRunHistory="false"`, and `executionOrder="depends,defects"` becomes `resolveDependencies="true"` — ordering by defects needs the history that `false` turns off, so it never did anything here. The 107 tests stay green, with no deprecation. PHPUnit 13 requires PHP ≥ 8.4, already the library's minimum.
 - Dependencies: replaced `oihana/php-system` with the focused `oihana/php-init` package (the only `php-system` namespace `php-robots` consumes is `oihana\init` — `initConfig`, `initDefaultTimezone`, `initErrors`, `initMemoryLimit`). Added `minimum-stability: dev` + `prefer-stable: true` so the split packages pulled transitively through `oihana/php-commands` resolve cleanly now that they carry stable tags. No code or public-API change.
 
 ## [1.0.1] - 2026-03-30
