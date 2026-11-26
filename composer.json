@@ -25,7 +25,25 @@
         "psr-4" :
         {
             "oihana\\" : "src/oihana"
-        }
+        },
+        "files":
+        [
+            "src/oihana/robots/helpers/robotsAddGroup.php",
+            "src/oihana/robots/helpers/robotsAddRules.php",
+            "src/oihana/robots/helpers/robotsCrawlDelayLine.php",
+            "src/oihana/robots/helpers/robotsCrawlDelayLines.php",
+            "src/oihana/robots/helpers/robotsField.php",
+            "src/oihana/robots/helpers/robotsGroups.php",
+            "src/oihana/robots/helpers/robotsGroupsFor.php",
+            "src/oihana/robots/helpers/robotsInsertLines.php",
+            "src/oihana/robots/helpers/robotsLines.php",
+            "src/oihana/robots/helpers/robotsRemoveCrawlDelay.php",
+            "src/oihana/robots/helpers/robotsRemoveGroups.php",
+            "src/oihana/robots/helpers/robotsRemoveLines.php",
+            "src/oihana/robots/helpers/robotsRemoveRule.php",
+            "src/oihana/robots/helpers/robotsRuleLine.php",
+            "src/oihana/robots/helpers/robotsSetCrawlDelay.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

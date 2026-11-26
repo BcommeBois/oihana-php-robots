@@ -8,6 +8,11 @@ node_modules/
 composer.phar
 /vendor/
 
+# PHPUnit and builds
+/build/
+.phpunit.cache
+.phpunit.result.cache
+
 # Htdocs
 htdocs/.well-known/*
 

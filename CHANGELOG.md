@@ -9,6 +9,16 @@ and follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `oihana\robots\helpers`: read the groups of an existing `robots.txt` text and change them, every other byte of the file kept as it was — comments, blank lines, order, line endings (`\n` or `\r\n`), a last line with or without its ending. Lines are inserted into or removed from the text as read, never written out of a parsed model. A group follows RFC 9309: `User-agent` lines that follow one another, then `Allow`, `Disallow` and `Crawl-delay`; it is named by its place in the list `robotsGroups()` gives. What is not there is refused with an `InvalidArgumentException`, never written or removed in silence.
+  - Reading: `robotsGroups()`, and `robotsGroupsFor()` — the groups a robot follows, its own or else every `*` group, compared without regard to case.
+  - Adding: `robotsAddGroup()`, at the end, after a blank line.
+  - Changing: `robotsAddRules()` (after the group's last rule, a rule it has not written again), `robotsRemoveRule()`, `robotsSetCrawlDelay()` (the value replaced, the field as written and a trailing comment kept; added after the `User-agent` lines when missing) and `robotsRemoveCrawlDelay()`.
+  - Removing: `robotsRemoveGroups()`, one or several groups in one call, from one reading — removing them one by one with the places read first would reach the wrong group from the second call on. A comment right above a group stays.
+  - The pieces: `robotsLines()`, `robotsField()`, `robotsRuleLine()`, `robotsCrawlDelayLine()`, `robotsCrawlDelayLines()`, `robotsInsertLines()`, `robotsRemoveLines()`.
+- `.gitignore`: `.phpunit.cache`, `.phpunit.result.cache` and `/build/`.
+
 ### Changed
 
 - Dependencies: replaced `oihana/php-system` with the focused `oihana/php-init` package (the only `php-system` namespace `php-robots` consumes is `oihana\init` — `initConfig`, `initDefaultTimezone`, `initErrors`, `initMemoryLimit`). Added `minimum-stability: dev` + `prefer-stable: true` so the split packages pulled transitively through `oihana/php-commands` resolve cleanly now that they carry stable tags. No code or public-API change.

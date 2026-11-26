@@ -1,0 +1,18 @@
+# robots.txt of a site
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://www.example.com/sitemap.xml
+
+User-agent: ExampleBot
+Crawl-delay: 10
+Disallow: /tmp/
+
+#Export Plugin Rule
+User-agent: *
+Disallow: /wp-content/uploads/exports/
+
+User-agent: ABot
+User-agent: BBot
+Disallow: /
