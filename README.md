@@ -140,6 +140,11 @@ group is named by its place in the list `robotsGroups()` gives, from 0.
 | `robotsSetCrawlDelay( $text , $group , $delay )` | Replaces the delay's value, or adds the line |
 | `robotsRemoveCrawlDelay( $text , $group )` | Removes the delay's line |
 | `robotsRemoveGroups( $text , $groups )` | Removes one or several groups in one call |
+| `robotsStarRules( $groups )` | Every rule of every `*` group, each once |
+| `robotsMissingStarRules( $groups , $agent )` | The `*` rules a robot's own groups do not carry |
+| `robotsChangePlan( $text , $agent , $rules , $crawlDelay = null )` | Creates or completes a robot's group, the `*` rules copied in first |
+| `robotsRuleMatches( $value , $target )` | Whether a rule reaches an address, `*` and `$` read as RFC 9309 says |
+| `robotsPatternQueryName( $value )` | The parameter a rule reaches right after the `?` |
 
 And the pieces they are made of: `robotsLines()`, `robotsField()`, `robotsRuleLine()`,
 `robotsCrawlDelayLine()`, `robotsCrawlDelayLines()`, `robotsInsertLines()`, `robotsRemoveLines()`.
@@ -148,29 +153,29 @@ Something that is not there is refused with an `InvalidArgumentException`, never
 in silence: a group, a rule or a delay that does not exist, a rule value with a line break or a `#`.
 
 **The trap of a group for one robot.** A robot that finds a group of its own ignores every `*`
-group. Its group must carry the general rules again, from every `*` group, a plugin's included:
+group. Its group must carry the general rules again, from every `*` group, a plugin's included.
+`robotsChangePlan()` does it: a new group gets every `*` rule first, an existing one the `*` rules
+it lacks, then the rules asked for, each once, its `Crawl-delay` kept unless one is given:
 
 ```php
-use function oihana\robots\helpers\robotsAddGroup;
-use function oihana\robots\helpers\robotsGroups;
-use function oihana\robots\helpers\robotsGroupsFor;
+use function oihana\robots\helpers\robotsChangePlan;
 
-$text   = file_get_contents( '/var/www/my-website/htdocs/robots.txt' ) ;
-$groups = robotsGroups( $text ) ;
-$rules  = [] ;
+$text = file_get_contents( '/var/www/my-website/htdocs/robots.txt' ) ;
+$plan = robotsChangePlan( $text , 'ExampleBot' , [ [ 'field' => 'disallow' , 'value' => '/wp-json/' ] ] , '10' ) ;
 
-foreach ( robotsGroupsFor( $groups , '*' , false ) as $place )
-{
-    foreach ( $groups[ $place ][ 'rules' ] as $rule )
-    {
-        $rules[] = $rule ;
-    }
-}
-
-$rules[] = [ 'field' => 'disallow' , 'value' => '/wp-json/' ] ;
-
-$text = robotsAddGroup( $text , 'ExampleBot' , $rules , 10 ) ;
+$plan[ 'copied' ] ;  // the * rules written into the group
+$plan[ 'already' ] ; // the rules asked for it already had
+$text = $plan[ 'text' ] ;
 ```
+
+It refuses `*`, and a robot whose every group is shared with other robots: a rule added would
+reach them too.
+
+**What a rule reaches.** `robotsRuleMatches()` compares a rule with an address as RFC 9309 does: the
+start of the path and query, `*` for any run of characters, `$` at the end for the end of the
+address. A pattern on a parameter, `/*?session=`, reaches it only right after the `?`:
+`?page=2&session=3` escapes it, and `/*&session=` is the rule for that one.
+`robotsPatternQueryName( '/*?session=' )` gives `session`, to look for what escapes.
 
 **Removing several groups: one call.** Removing group 2 brings the next ones up. Give every place,
 read once, to `robotsRemoveGroups()`; to remove every group of a robot, give it what
